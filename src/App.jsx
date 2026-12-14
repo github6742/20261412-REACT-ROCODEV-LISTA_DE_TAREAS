@@ -22,7 +22,8 @@ function App() {
   return (
     <section className="containerTodoApp">
       {/* <TodoApp notasApp={notas} tituloApp={titulosApp.tituloApp} /> */}
-      <TodoApp notasApp={notas} {...titulosApp} />
+      {/* <TodoApp notasApp={notas} {...titulosApp} /> */}
+      <TodoApp notasApp={notas} />
     </section>
   );
 }
