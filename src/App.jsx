@@ -1,7 +1,13 @@
 import "./App.css";
-
+import TodoApp from "./components/TodoApp";
 function App() {
-  return <h1>Curso de React</h1>;
+  const nombre = "Nombre curso";
+  return (
+    <>
+      <TodoApp />
+      <h1 className="titulo">{nombre}</h1>
+    </>
+  );
 }
 
 export default App;
