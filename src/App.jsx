@@ -1,6 +1,5 @@
-import "./App.css";
 import TodoApp from "./components/TodoApp";
-import { useState } from "react";
+import "./components/index.css";
 
 function App() {
   return (
