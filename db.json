@@ -1,7 +1,35 @@
 {
   "notas": [
-    { "id": "1", "text": "Aprender React", "completed": false },
-    { "id": "2", "text": "Hacer Ejercion", "completed": true },
-    { "id": "3", "text": "Leer un libre", "completed": false }
-  ]
+    {
+      "id": "1",
+      "text": "Aprender React",
+      "completed": false
+    },
+    {
+      "id": "2",
+      "text": "Hacer Ejercion",
+      "completed": true
+    },
+    {
+      "id": "3",
+      "text": "Leer un libre",
+      "completed": false
+    },
+    {
+      "text": "nueva 1",
+      "completed": false,
+      "id": "yvY4pK1x5H8"
+    },
+    {
+      "text": "ppppp 3",
+      "completed": false,
+      "id": "aqbBxJ3k6gY"
+    },
+    {
+      "text": "f",
+      "completed": false,
+      "id": "tb5HoDt_B1k"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
