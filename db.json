@@ -14,36 +14,6 @@
       "id": "3",
       "text": "Leer un libre",
       "completed": false
-    },
-    {
-      "text": "nueva 1",
-      "completed": false,
-      "id": "yvY4pK1x5H8"
-    },
-    {
-      "text": "ppppp 3",
-      "completed": false,
-      "id": "aqbBxJ3k6gY"
-    },
-    {
-      "text": "f",
-      "completed": false,
-      "id": "tb5HoDt_B1k"
-    },
-    {
-      "text": "nueva nota 1",
-      "completed": false,
-      "id": "9lxqYmtV6QE"
-    },
-    {
-      "text": "Desaprender react",
-      "completed": false,
-      "id": "WSWXwps68xo"
-    },
-    {
-      "text": "lll",
-      "completed": false,
-      "id": "erdi0C8t4sg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

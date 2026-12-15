@@ -34,6 +34,18 @@ function TodoApp() {
     setNotas([...notas, nuevaNota]);
   };
 
+  const eliminarNota = (id) => {
+    setNotas(notas.filter((nota) => nota.id !== id));
+    fetch(`http://localhost:3000/notas/${id}`, { method: "DELETE" })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Error al eliminar la nota ${response.status}`);
+        }
+        console.log("nota eliminada correctamente");
+      })
+      .catch((error) => console.error(error.message));
+  };
+
   return (
     <>
       {/* <h1 style={estilos}>Notas</h1> */}
@@ -46,8 +58,8 @@ function TodoApp() {
               {nota.text} {nota.completed ? "✅" : "❌"}
             </span>
             <div className={styles.iconsContanier}>
-              <SquarePen size={16} />
-              <Trash size={16} />
+              <SquarePen size={26} />
+              <Trash onClick={() => eliminarNota(nota.id)} size={26} />
             </div>
           </li>
         ))}
