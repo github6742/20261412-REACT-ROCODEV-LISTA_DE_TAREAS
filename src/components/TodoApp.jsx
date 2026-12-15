@@ -1,23 +1,32 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "../components/todoApp.module.css";
-
+// useEffect
 function TodoApp() {
-  const notass = [
-    {
-      id: crypto.randomUUID(), //crea un hash=id, aleatorio
-      text: "soy la nota 11",
-    },
-    {
-      id: crypto.randomUUID(), //crea un hash=id, aleatorio
-      text: "soy la nota 22",
-    },
-  ];
-  const [notas, setNotas] = useState(notass);
+  const [notas, setNotas] = useState([]);
 
   // const estilos = {
   //   color: "red",
   //   fontSize: "4rem",
   // };
+  console.log("--antes useEffect--");
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:3000/notas");
+        if (!response.ok) {
+          console.log("error");
+          throw new Error(`Error http: ${response.status}`);
+        }
+        const data = await response.json();
+        setNotas(data);
+        console.log(data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    console.log("notas cargadas");
+    fetchData();
+  }, []);
 
   return (
     <>
@@ -26,7 +35,7 @@ function TodoApp() {
       <ul className={styles.noteList}>
         {notas.map((nota) => (
           <li className={styles.noteItems} key={nota.id}>
-            {nota.text}
+            {nota.text} {nota.completed ? "✅" : "❌"}
           </li>
         ))}
       </ul>
