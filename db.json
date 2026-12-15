@@ -29,6 +29,21 @@
       "text": "f",
       "completed": false,
       "id": "tb5HoDt_B1k"
+    },
+    {
+      "text": "nueva nota 1",
+      "completed": false,
+      "id": "9lxqYmtV6QE"
+    },
+    {
+      "text": "Desaprender react",
+      "completed": false,
+      "id": "WSWXwps68xo"
+    },
+    {
+      "text": "lll",
+      "completed": false,
+      "id": "erdi0C8t4sg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

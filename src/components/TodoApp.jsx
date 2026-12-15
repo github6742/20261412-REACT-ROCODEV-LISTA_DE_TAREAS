@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import styles from "../components/todoApp.module.css";
-import TodoForm from "../components/TodoForm";
+import TodoForm from "../components/TodoForm/TodoForm";
+import { SquarePen, Trash, Plus } from "lucide-react";
 // useEffect
 function TodoApp() {
   const [notas, setNotas] = useState([]);
@@ -41,7 +42,13 @@ function TodoApp() {
       <ul className={styles.noteList}>
         {notas.map((nota) => (
           <li className={styles.noteItems} key={nota.id}>
-            {nota.text} {nota.completed ? "✅" : "❌"}
+            <span>
+              {nota.text} {nota.completed ? "✅" : "❌"}
+            </span>
+            <div className={styles.iconsContanier}>
+              <SquarePen size={16} />
+              <Trash size={16} />
+            </div>
           </li>
         ))}
       </ul>
