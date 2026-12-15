@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import styles from "../components/todoApp.module.css";
 import TodoForm from "../components/TodoForm/TodoForm";
 import { SquarePen, Trash, Plus } from "lucide-react";
+import EditNoteForm from "./EditNoteForm/EditNoteForm";
 // useEffect
 function TodoApp() {
   const [notas, setNotas] = useState([]);
+  const [notaEditandoId, setNotaEditandoId] = useState(null);
 
   // const estilos = {
   //   color: "red",
@@ -46,6 +48,14 @@ function TodoApp() {
       .catch((error) => console.error(error.message));
   };
 
+  const actualizarNota = (notaActualizada) => {
+    setNotas(
+      notas.map((nota) => {
+        return nota.id === notaActualizada.id ? notaActualizada : nota;
+      }),
+    );
+  };
+
   return (
     <>
       {/* <h1 style={estilos}>Notas</h1> */}
@@ -58,9 +68,16 @@ function TodoApp() {
               {nota.text} {nota.completed ? "✅" : "❌"}
             </span>
             <div className={styles.iconsContanier}>
-              <SquarePen size={26} />
+              <SquarePen onClick={() => setNotaEditandoId(nota.id)} size={26} />
               <Trash onClick={() => eliminarNota(nota.id)} size={26} />
             </div>
+            {notaEditandoId === nota.id && (
+              <EditNoteForm
+                nota={nota}
+                onEditarNota={actualizarNota}
+                onCancelar={() => setNotaEditandoId(null)}
+              />
+            )}
           </li>
         ))}
       </ul>
