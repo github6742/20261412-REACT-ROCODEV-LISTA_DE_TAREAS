@@ -7,6 +7,12 @@ import EditNoteForm from "./EditNoteForm/EditNoteForm";
 function TodoApp() {
   const [notas, setNotas] = useState([]);
   const [notaEditandoId, setNotaEditandoId] = useState(null);
+  const [tareas, setTareas] = useState([]);
+
+  // forma incorrecta
+  //setTareas([...tareas, "nueva tarea"]);
+  // se debe hacer por funcion flecha/llamada por evento
+  // se debe crear un array nuevo, no se debe modificar sobre el estado mismo
 
   // const estilos = {
   //   color: "red",
