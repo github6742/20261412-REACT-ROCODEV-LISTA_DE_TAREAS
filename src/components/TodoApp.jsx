@@ -56,6 +56,28 @@ function TodoApp() {
     );
   };
 
+  const marcarComoCompleta = async (notaId) => {
+    try {
+      const nota = notas.find((nota) => nota.id === notaId);
+      const response = await fetch(`http://localhost:3000/notas/${notaId}`, {
+        method: "PATCH",
+        header: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({ completed: !nota.completed }),
+      });
+      if (!response.ok) {
+        throw new Error(`Error al actulizar una nota: ${response.status}`);
+      }
+      const notaActualizada = await response.json();
+      setNotas(
+        notas.map((nota) => (nota.id === notaId ? notaActualizada : nota)),
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <>
       {/* <h1 style={estilos}>Notas</h1> */}
@@ -68,6 +90,9 @@ function TodoApp() {
               {nota.text} {nota.completed ? "✅" : "❌"}
             </span>
             <div className={styles.iconsContanier}>
+              <button onClick={() => marcarComoCompleta(nota.id)}>
+                {nota.completed ? "Desmarcar" : "Completar"}
+              </button>
               <SquarePen onClick={() => setNotaEditandoId(nota.id)} size={26} />
               <Trash onClick={() => eliminarNota(nota.id)} size={26} />
             </div>
